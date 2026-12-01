@@ -5,12 +5,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
 
-/**
- * Sistema de Quiz (Perguntas e Respostas) - Tema: Empreendedorismo e Negócios
- *
- * Disciplina: Algoritmos e Linguagem de Programação II
- * Trabalho: Sistema de Quiz em Java (Console)
- */
 public class Main {
 
     private static final String NOME_ALUNO = "Gabriel Rodrigues Cabral";
@@ -18,7 +12,6 @@ public class Main {
     private static final String NOME_FACULDADE = "Unifan";
 
     public static void main(String[] args) {
-        // Garante acentuação correta no console, independente do sistema operacional
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
 
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
@@ -49,10 +42,6 @@ public class Main {
         scanner.close();
     }
 
-    /**
-     * Exibe o cabeçalho inicial do sistema com nome do aluno,
-     * do professor e da faculdade.
-     */
     private static void exibirCabecalho() {
         System.out.println("========================================================");
         System.out.println(" SISTEMA DE QUIZ - PERGUNTAS E RESPOSTAS");
@@ -64,10 +53,6 @@ public class Main {
         System.out.println("========================================================\n");
     }
 
-    /**
-     * Lê e valida a resposta digitada pelo usuário, garantindo que
-     * corresponda a uma das letras disponíveis para a questão atual.
-     */
     private static char lerResposta(Scanner scanner, int quantidadeAlternativas) {
         char letraMaxima = (char) ('A' + quantidadeAlternativas - 1);
         String entrada;
@@ -89,10 +74,6 @@ public class Main {
         }
     }
 
-    /**
-     * Exibe o total de acertos, a porcentagem de aproveitamento e a
-     * mensagem de agradecimento final.
-     */
     private static void exibirResultado(int acertos, int totalQuestoes) {
         double porcentagem = (acertos / (double) totalQuestoes) * 100;
 
@@ -108,9 +89,6 @@ public class Main {
         System.out.println("aprendido um pouco mais sobre Empreendedorismo e Negócios.");
     }
 
-    /**
-     * Cria e retorna a lista com as 15 questões do Quiz.
-     */
     private static List<Questao> criarQuestoes() {
         List<Questao> questoes = new ArrayList<>();
 
