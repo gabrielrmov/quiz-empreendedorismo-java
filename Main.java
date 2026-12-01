@@ -13,10 +13,9 @@ import java.util.Scanner;
  */
 public class Main {
 
-    // TODO: ajuste estes dados antes de entregar o trabalho
     private static final String NOME_ALUNO = "Gabriel Rodrigues Cabral";
-    private static final String NOME_PROFESSOR = "Nome do Professor";
-    private static final String NOME_FACULDADE = "Nome da Faculdade";
+    private static final String NOME_PROFESSOR = "Brenno Pimenta";
+    private static final String NOME_FACULDADE = "Unifan";
 
     public static void main(String[] args) {
         // Garante acentuação correta no console, independente do sistema operacional
