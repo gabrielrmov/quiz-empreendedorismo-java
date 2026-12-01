@@ -1,92 +1,51 @@
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Scanner;
 
 public class Main {
 
-    private static final String NOME_ALUNO = "Gabriel Rodrigues Cabral";
-    private static final String NOME_PROFESSOR = "Brenno Pimenta";
-    private static final String NOME_FACULDADE = "Unifan";
-
     public static void main(String[] args) {
-        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
-
-        Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
-
-        exibirCabecalho();
-
+        Scanner scanner = new Scanner(System.in);
         List<Questao> questoes = criarQuestoes();
-
         int acertos = 0;
 
+        System.out.println("QUIZ DE EMPREENDEDORISMO E NEGÓCIOS");
+        System.out.println("Aluno: Gabriel Rodrigues Cabral");
+        System.out.println("Professor: Brenno Pimenta");
+        System.out.println("Faculdade: Unifan");
+
         for (int i = 0; i < questoes.size(); i++) {
-            Questao questaoAtual = questoes.get(i);
-            questaoAtual.exibirQuestao(i + 1);
+            Questao questao = questoes.get(i);
+            System.out.println();
+            questao.exibirQuestao(i + 1);
 
-            char respostaUsuario = lerResposta(scanner, questaoAtual.getAlternativas().size());
-
-            if (questaoAtual.isRespostaCorreta(respostaUsuario)) {
-                System.out.println("Resposta correta!\n");
+            if (questao.isRespostaCorreta(lerResposta(scanner))) {
+                System.out.println("Resposta correta!");
                 acertos++;
             } else {
-                System.out.println("Resposta incorreta. A alternativa correta era a letra "
-                        + questaoAtual.getRespostaCorreta() + ".\n");
+                System.out.println("Resposta incorreta. A correta era " + questao.getRespostaCorreta() + ".");
             }
         }
 
-        exibirResultado(acertos, questoes.size());
-
-        scanner.close();
+        System.out.println("\nRESULTADO FINAL");
+        System.out.println("Total de questões: " + questoes.size());
+        System.out.println("Acertos: " + acertos);
+        System.out.println("Erros: " + (questoes.size() - acertos));
+        System.out.println("Aproveitamento: " + (acertos * 100 / questoes.size()) + "%");
+        System.out.println("Obrigado por participar!");
     }
 
-    private static void exibirCabecalho() {
-        System.out.println("========================================================");
-        System.out.println(" SISTEMA DE QUIZ - PERGUNTAS E RESPOSTAS");
-        System.out.println(" Tema: Empreendedorismo e Negócios");
-        System.out.println("========================================================");
-        System.out.println(" Aluno(a): " + NOME_ALUNO);
-        System.out.println(" Professor(a): " + NOME_PROFESSOR);
-        System.out.println(" Faculdade: " + NOME_FACULDADE);
-        System.out.println("========================================================\n");
-    }
-
-    private static char lerResposta(Scanner scanner, int quantidadeAlternativas) {
-        char letraMaxima = (char) ('A' + quantidadeAlternativas - 1);
-        String entrada;
-        char resposta;
-
+    private static char lerResposta(Scanner scanner) {
         while (true) {
-            System.out.print("Digite a letra da alternativa escolhida (A a "
-                    + letraMaxima + "): ");
-            entrada = scanner.nextLine().trim().toUpperCase();
+            System.out.print("Sua resposta (A a D): ");
+            String entrada = scanner.nextLine().trim().toUpperCase();
 
-            if (entrada.length() == 1) {
-                resposta = entrada.charAt(0);
-                if (resposta >= 'A' && resposta <= letraMaxima) {
-                    return resposta;
-                }
+            if (entrada.matches("[A-D]")) {
+                return entrada.charAt(0);
             }
 
             System.out.println("Opção inválida! Tente novamente.");
         }
-    }
-
-    private static void exibirResultado(int acertos, int totalQuestoes) {
-        double porcentagem = (acertos / (double) totalQuestoes) * 100;
-
-        System.out.println("========================================================");
-        System.out.println(" RESULTADO FINAL");
-        System.out.println("========================================================");
-        System.out.println(" Total de questões: " + totalQuestoes);
-        System.out.println(" Acertos: " + acertos);
-        System.out.println(" Erros: " + (totalQuestoes - acertos));
-        System.out.printf(Locale.US, " Aproveitamento: %.2f%%%n", porcentagem);
-        System.out.println("========================================================");
-        System.out.println("\nObrigado por participar do Quiz! Esperamos que você tenha");
-        System.out.println("aprendido um pouco mais sobre Empreendedorismo e Negócios.");
     }
 
     private static List<Questao> criarQuestoes() {
